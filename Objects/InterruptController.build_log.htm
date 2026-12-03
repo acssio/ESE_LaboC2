@@ -27,10 +27,17 @@ Project File Date:  12/03/2026
 <h2>Output:</h2>
 *** Using Compiler 'V6.24', folder: 'C:\Keil_v5\ARM\ARMCLANG\Bin'
 Build target 'Target_1'
+main.c(56): warning: unused parameter 'hrtc' [-Wunused-parameter]
+   56 | void HAL_RTC_AlarmAEventCallback(RTC_HandleTypeDef *hrtc){
+      |                                                     ^
+main.c(125): warning: variable 'lastTick' set but not used [-Wunused-but-set-variable]
+  125 |         uint32_t lastTick = 0; // Get the lastTick to count 1 sec
+      |                  ^
+2 warnings generated.
 compiling main.c...
 linking...
-Program Size: Code=15352 RO-data=1136 RW-data=24 ZI-data=1896  
-".\Objects\InterruptController.axf" - 0 Error(s), 0 Warning(s).
+Program Size: Code=18208 RO-data=1160 RW-data=24 ZI-data=1936  
+".\Objects\InterruptController.axf" - 0 Error(s), 2 Warning(s).
 
 <h2>Software Packages used:</h2>
 
@@ -63,6 +70,7 @@ Package Vendor: Keil
    * Component: GPIO Version: 1.2.7
    * Component: PWR Version: 1.2.7
    * Component: RCC Version: 1.2.7
+   * Component: RTC Version: 1.2.7
    * Component: Startup Version: 1.2.4
 
 <h2>Collection of Component include folders:</h2>
@@ -80,22 +88,22 @@ Package Vendor: Keil
    * Component: Device:STM32Cube Framework(API)@1.0.0
 
    * Component: HessoValais::Hesso pack:Utilities:Clock@1.0.0
-      Source file:   extension_board/clock_216.c
       Include file:  extension_board/clock_216.h
+      Source file:   extension_board/clock_216.c
 
    * Component: Keil::Compiler&ARM Compiler:I/O:STDOUT&ITM@1.2.0
       Source file:   Source/retarget_io.c
 
    * Component: Keil::Device:STM32Cube Framework:Classic@1.2.7
-      Source file:   MDK/Templates/Src/stm32f7xx_it.c
-      Include file:  MDK/Templates/Inc/stm32f7xx_hal_conf.h
-      Include file:  CMSIS/Driver/Config/RTE_Device.h
       Source file:   MDK/Templates/Src/stm32f7xx_hal_msp.c
-      Source file:   MDK/Templates_LL/Src/main.c
       Include file:  MDK/Templates/Inc/stm32f7xx_it.h
-      Include file:  MDK/Templates/Inc/main.h
-      Include file:  MDK/Templates_LL/Inc/main.h
+      Source file:   MDK/Templates/Src/stm32f7xx_it.c
+      Include file:  CMSIS/Driver/Config/RTE_Device.h
       Source file:   MDK/Templates/Src/main.c
+      Include file:  MDK/Templates_LL/Inc/main.h
+      Include file:  MDK/Templates/Inc/stm32f7xx_hal_conf.h
+      Include file:  MDK/Templates/Inc/main.h
+      Source file:   MDK/Templates_LL/Src/main.c
 
    * Component: Keil::Device:STM32Cube HAL:Common@1.2.7
       Include file:  Drivers/STM32F7xx_HAL_Driver/Inc/stm32f7xx_hal.h
@@ -108,20 +116,24 @@ Package Vendor: Keil
       Source file:   Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_gpio.c
 
    * Component: Keil::Device:STM32Cube HAL:PWR@1.2.7
-      Source file:   Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_pwr_ex.c
       Source file:   Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_pwr.c
+      Source file:   Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_pwr_ex.c
 
    * Component: Keil::Device:STM32Cube HAL:RCC@1.2.7
       Source file:   Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_rcc_ex.c
       Source file:   Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_rcc.c
 
+   * Component: Keil::Device:STM32Cube HAL:RTC@1.2.7
+      Source file:   Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_rtc.c
+      Source file:   Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_rtc_ex.c
+
    * Component: Keil::Device:Startup@1.2.4
       Source file:   MDK/Device/Source/ARM/STM32F74x_75x_OTP.s
-      Source file:   Drivers/CMSIS/Device/ST/STM32F7xx/Source/Templates/arm/startup_stm32f746xx.s
-      Include file:  Drivers/CMSIS/Device/ST/STM32F7xx/Include/stm32f7xx.h
       Source file:   MDK/Device/Source/ARM/STM32F74x_75x_OPT.s
+      Include file:  Drivers/CMSIS/Device/ST/STM32F7xx/Include/stm32f7xx.h
+      Source file:   Drivers/CMSIS/Device/ST/STM32F7xx/Source/Templates/arm/startup_stm32f746xx.s
       Source file:   Drivers/CMSIS/Device/ST/STM32F7xx/Source/Templates/system_stm32f7xx.c
-Build Time Elapsed:  00:00:01
+Build Time Elapsed:  00:00:00
 </pre>
 </body>
 </html>
